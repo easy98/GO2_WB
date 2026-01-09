@@ -9,8 +9,8 @@ from evdev import InputDevice, categorize, ecodes
 
 sys.path.append("../")
 
-from go2_arx_deploy.lcm_types.vr_command_lcmt import vr_command_lcmt
-from go2_arx_deploy.lcm_types.gripper_lcmt import gripper_lcmt
+from go2_d1t_deploy.lcm_types.vr_command_lcmt import vr_command_lcmt
+from go2_d1t_deploy.lcm_types.gripper_lcmt import gripper_lcmt
 
 
 # ============================================================
@@ -98,13 +98,21 @@ def get_raw_action():
     ry = apply_deadzone(ry)
 
     # Map joysticks to robot motion (tunable scaling)
-    x1 = lx * 1.0
-    y1 = ly * 1.0
-    z1 = l2 * 1.0
+    # Simulation ranges
+    # x1: [-0.45π, 0.45π] ≈ [-1.413, 1.413]
+    # y1: [-0.5π, 0.5π] ≈ [-1.571, 1.571]
+    # z1: [0.30, 0.75]
+    # roll1: [-0.45π, 0.45π] ≈ [-1.413, 1.413]
+    # pitch1: [-60°, 60°] ≈ [-1.047, 1.047]
+    # yaw1: [-75°, 75°] ≈ [-1.309, 1.309]
 
-    roll1  = rx * 0.2
-    pitch1 = ry * 0.2
-    yaw1   = r2 * 0.2
+    x1 = lx * 1.413
+    y1 = ly * 1.571
+    z1 = l2 * (0.75 - 0.30) + 0.30
+
+    roll1  = rx * 1.413
+    pitch1 = ry * 1.047
+    yaw1   = r2 * 1.309
 
     gripper1 = KEY_VALUES[ecodes.BTN_TR]  # R1 button = gripper
 
